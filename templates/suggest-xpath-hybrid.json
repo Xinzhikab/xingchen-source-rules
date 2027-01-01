@@ -1,0 +1,34 @@
+{
+  "api": "9",
+  "type": "anime",
+  "name": "示例站-联想搜索加XPath选集",
+  "version": "1.0",
+  "muliSources": true,
+  "useWebview": true,
+  "useNativePlayer": true,
+  "usePost": false,
+  "useLegacyParser": false,
+  "adBlocker": true,
+  "userAgent": "",
+  "baseURL": "https://example.com/",
+  "searchURL": "",
+  "searchList": "",
+  "searchName": "",
+  "searchResult": "",
+  "chapterRoads": "//div[starts-with(@id,'playlist')]",
+  "chapterResult": ".//a[contains(@href,'/vod/play/')]",
+  "referer": "",
+  "searchMode": "api",
+  "chapterMode": "xpath",
+  "searchApiConfig": {
+    "request": {
+      "method": "GET",
+      "url": "https://example.com/index.php/ajax/suggest",
+      "query": { "mid": "1", "wd": "@keyword" }
+    },
+    "listPath": "$.list[*]",
+    "namePath": "$.name",
+    "sourcePath": "$.id",
+    "sourceTemplate": "https://example.com/index.php/vod/detail/id/@source.html"
+  }
+}

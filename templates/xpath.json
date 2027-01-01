@@ -1,0 +1,23 @@
+{
+  "api": "5",
+  "type": "anime",
+  "name": "示例站-XPath",
+  "version": "1.0",
+  "muliSources": true,
+  "useWebview": true,
+  "useNativePlayer": true,
+  "usePost": false,
+  "useLegacyParser": false,
+  "adBlocker": true,
+  "userAgent": "",
+  "baseURL": "https://example.com/",
+  "searchURL": "https://example.com/vodsearch/-------------.html?wd=@keyword",
+  "searchList": "//div[contains(@class,'search-list')]//li",
+  "searchName": ".//a/@title",
+  "searchResult": ".//a",
+  "chapterRoads": "//div[contains(@class,'playlist')]",
+  "chapterResult": ".//a",
+  "referer": "",
+  "searchMode": "xpath",
+  "chapterMode": "xpath"
+}

@@ -1,0 +1,62 @@
+{
+ "api": "10",
+ "type": "anime",
+ "name": "好虎资源-聚合站",
+ "version": "1.1",
+ "muliSources": true,
+ "useWebview": false,
+ "useNativePlayer": true,
+ "usePost": false,
+ "useLegacyParser": false,
+ "adBlocker": true,
+ "userAgent": "",
+ "baseURL": "https://tv.shiaqi.xyz/",
+ "searchURL": "",
+ "searchList": "",
+ "searchName": "",
+ "searchResult": "",
+ "chapterRoads": "",
+ "chapterResult": "",
+ "referer": "",
+ "searchMode": "api",
+ "chapterMode": "api",
+ "searchApiConfig": {
+  "request": {
+   "method": "GET",
+   "url": "https://tv.shiaqi.xyz/api.php",
+   "headers": {
+    "Accept": "application/json"
+   },
+   "query": {
+    "action": "search",
+    "stream": "0",
+    "filterAdult": "1",
+    "wd": "@keyword"
+   }
+  },
+  "listPath": "$.groups[*].sources[?(@.sourceId=='haohuazy')]",
+  "namePath": "$.name",
+  "sourcePath": "$.id"
+ },
+ "chapterApiConfig": {
+  "request": {
+   "method": "GET",
+   "url": "https://tv.shiaqi.xyz/api.php",
+   "headers": {
+    "Accept": "application/json"
+   },
+   "query": {
+    "action": "detail",
+    "source": "haohuazy",
+    "id": "@source",
+    "filterAdult": "1"
+   }
+  },
+  "format": "nested",
+  "roadsPath": "$.playGroups[*]",
+  "roadNamePath": "$.from",
+  "episodesPath": "$.episodes[*]",
+  "episodeNamePath": "$.name",
+  "episodeUrlPath": "$.url"
+ }
+}
